@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deepak Fitness - Transform Your Body</title>
+  <style>
+    /* CSS Reset and Variables */
+    :root {
+      --primary-color: #ff4d4d;
+      --secondary-color: #333;
+      --text-color: #fff;
+      --bg-color: #111;
+      --card-bg: #222;
+      --hover-color: #cc0000;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    /* Header and Navigation */
+    header {
+      background: #000;
+      padding: 1rem;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #222;
+      padding: 10px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      margin: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--primary-color);
+    }
+
+    .hamburger {
+      display: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+      padding: 5px 10px;
+      background: #333;
+      border-radius: 5px;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                  url('https://images.unsplash.com/photo-1554284126-aa88f22d8b74') no-repeat center/cover;
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    }
+
+    .btn {
+      background: var(--primary-color);
+      padding: 12px 30px;
+      border: none;
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background: var(--hover-color);
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(255, 77, 77, 0.4);
+    }
+
+    /* Sections */
+    .section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--primary-color);
+      position: relative;
+      display: inline-block;
+    }
+
+    .section h2::after {
+      content: '';
+      display: block;
+      width: 50%;
+      height: 3px;
+      background: var(--primary-color);
+      margin: 10px auto 0;
+    }
+
+    /* Cards */
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 30px;
+      width: 300px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      border: 1px solid #333;
+      text-align: left;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: var(--primary-color);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .card h3 {
+      margin-bottom: 1rem;
+      color: var(--primary-color);
+      font-size: 1.5rem;
+    }
+
+    .card p {
+      margin-bottom: 1rem;
+      color: #ccc;
+    }
+
+    .card .price {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .card .btn {
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                  url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b') no-repeat center/cover;
+    }
+
+    .testimonial {
+      background: var(--card-bg);
+      padding: 30px;
+      border-radius: 10px;
+      margin: 20px;
+      max-width: 400px;
+      text-align: left;
+      border-left: 4px solid var(--primary-color);
+    }
+
+    .testimonial p {
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial .author {
+      font-weight: bold;
+      color: var(--primary-color);
+    }
+
+    /* Contact Section */
+    .contact-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .contact-info {
+      flex: 1;
+      min-width: 300px;
+      text-align: left;
+    }
+
+    .contact-info h3 {
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .contact-info p {
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-form {
+      flex: 1;
+      min-width: 300px;
+      max-width: 500px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .form-group input, 
+    .form-group textarea, 
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #444;
+      border-radius: 5px;
+      background: #222;
+      color: white;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus, 
+    .form-group textarea:focus, 
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+
+    .form-group textarea {
+      height: 120px;
+      resize: vertical;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #000;
+    }
+
+    .social-links {
+      margin: 20px 0;
+    }
+
+    .social-links a {
+      color: white;
+      margin: 0 10px;
+      font-size: 1.5rem;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .social-links a:hover {
+      color: var(--primary-color);
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      nav {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: #222;
+        flex-direction: column;
+        display: none;
+        padding: 20px;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .section h2 {
+        font-size: 2rem;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 400px;
+      }
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card, .testimonial {
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .card:nth-child(2) { animation-delay: 0.2s; }
+    .card:nth-child(3) { animation-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">💪 Deepak Fitness</div>
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+</header>
+
+<nav id="navbar">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#plans">Plans</a>
+  <a href="#testimonials">Testimonials</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div id="home" class="hero">
+  <h1>Transform Your Body</h1>
+  <p>Join Deepak Fitness Today and Start Your Journey</p>
+  <a href="#plans" class="btn">Join Now</a>
+</div>
+
+<div id="about" class="section">
+  <h2>About Me</h2>
+  <p>I help people lose fat and build muscle with proper workout & diet. With over 5 years of experience, I've helped hundreds of clients achieve their fitness goals through personalized training programs.</p>
+  <div style="max-width: 800px; margin: 30px auto;">
+    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b" alt="Fitness Training" 
+         style="width: 100%; border-radius: 10px; margin-top: 20px;">
+  </div>
+</div>
+
+<div id="plans" class="section">
+  <h2>My Plans</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Weight Loss</h3>
+      <div class="price">₹499/month</div>
+      <p>Includes custom diet and workout plan tailored to your goals.</p>
+      <ul>
+        <li>Personalized diet plan</li>
+        <li>Weekly check-ins</li>
+        <li>Exercise videos</li>
+      </ul>
+      <button class="btn" onclick="selectPlan('Weight Loss')">Choose Plan</button>
+    </div>
+    <div class="card">
+      <h3>Muscle Gain</h3>
+      <div class="price">₹699/month</div>
+      <p>Includes personalized training and nutrition guidance.</p>
+      <ul>
+        <li>Custom workout routine</li>
+        <li>Nutrition plan</li>
+        <li>Progress tracking</li>
+      </ul>
+      <button class="btn" onclick="selectPlan('Muscle Gain')">Choose Plan</button>
+    </div>
+    <div class="card">
+      <h3>Personal Training</h3>
+      <div class="price">₹999/month</div>
+      <p>One-on-one sessions and 24/7 support for best results.</p>
+      <ul>
+        <li>Weekly video calls</li>
+        <li>Customized workouts</li>
+        <li>24/7 WhatsApp support</li>
+      </ul>
+      <button class="btn" onclick="selectPlan('Personal Training')">Choose Plan</button>
+    </div>
+  </div>
+</div>
+
+<div id="testimonials" class="section testimonials">
+  <h2>Success Stories</h2>
+  <div class="cards">
+    <div class="testimonial">
+      <p>"Deepak's training helped me lose 20kg in 6 months. The personalized approach made all the difference!"</p>
+      <p class="author">- Rahul S.</p>
+    </div>
+    <div class="testimonial">
+      <p>"The personalized diet plan was a game changer. I've never felt better and have so much more energy!"</p>
+      <p class="author">- Priya M.</p>
+    </div>
+    <div class="testimonial">
+      <p>"Best investment I've made for my health. Deepak is professional, knowledgeable, and very motivating!"</p>
+      <p class="author">- Amit K.</p>
+    </div>
+  </div>
+</div>
+
+<div id="contact" class="section">
+  <h2>Contact Me</h2>
+  <div class="contact-container">
+    <div class="contact-info">
+      <h3>Get In Touch</h3>
+      <p>📞 <a href="tel:7723068994" style="color: inherit;">7723068994</a></p>
+      <p>📩 <a href="mailto:deepakkushwaha8165@gmail.com" style="color: inherit;">deepakkushwaha8165@gmail.com</a></p>
+      <p>📍 Available for online coaching worldwide</p>
+      <p>🕒 Working Hours: 6 AM - 9 PM (IST)</p>
+    </div>
+    
+    <form class="contact-form" onsubmit="submitForm(event)">
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" required placeholder="Enter your name">
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required placeholder="Enter your email">
+      </div>
+      
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+      </div>
+      
+      <div class="form-group">
+        <label for="plan">Interested Plan</label>
+        <select id="plan" name="plan">
+          <option value="">Select a plan</option>
+          <option value="Weight Loss">Weight Loss - ₹499/month</option>
+          <option value="Muscle Gain">Muscle Gain - ₹699/month</option>
+          <option value="Personal Training">Personal Training - ₹999/month</option>
+          <option value="General Inquiry">General Inquiry</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Tell me about your fitness goals"></textarea>
+      </div>
+      
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="social-links">
+    <a href="#" title="Facebook">📘</a>
+    <a href="#" title="Instagram">📸</a>
+    <a href="#" title="YouTube">📺</a>
+    <a href="#" title="WhatsApp">💬</a>
+  </div>
+  <p>© 2026 Deepak Fitness. All rights reserved.</p>
+  <p>Transform your body, transform your life!</p>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  function toggleMenu() {
+    const navbar = document.getElementById('navbar');
+    navbar.classList.toggle('active');
+  }
+
+  // Handle plan selection
+  function selectPlan(planName) {
+    const planSelect = document.getElementById('plan');
+    planSelect.value = planName;
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Form submission handler
+  function submitForm(event) {
+    event.preventDefault();
+    
+    const formData = new FormData(event.target);
+    const data = Object.fromEntries(formData);
+    
+    // Here you would typically send this data to a server
+    console.log('Form submitted:', data);
+    
+    alert('Thank you for your interest! We will contact you shortly.');
+    event.target.reset();
+  }
+
+  // Smooth scrolling for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth'
+        });
+        // Close mobile menu if open
+        document.getElementById('navbar').classList.remove('active');
+      }
+    });
+  });
+
+  // Add scroll effect to header
+  window.addEventListener('scroll', function() {
+    const header = document.querySelector('header');
+    if (window.scrollY > 50) {
+      header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.3)';
+    } else {
+      header.style.boxShadow = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>
